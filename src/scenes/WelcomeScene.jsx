@@ -125,32 +125,20 @@ export function WelcomeScene({ onOpenStart, onComplete }) {
         />
       </motion.div>
 
-      {/* Quiet instruction + luminous CTA button */}
+      {/* Quiet instruction — tap the red seal directly */}
       <motion.div
         animate={isOpening ? { opacity: 0, y: 22, filter: 'blur(3px)' } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-12 flex flex-col items-center gap-5 text-center sm:mt-14"
+        className="mt-12 flex flex-col items-center text-center sm:mt-14"
       >
         <motion.p
           initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.0, delay: 0.85 }}
-          className="font-display text-[1.15rem] italic tracking-[0.04em] text-[#e7decb]/78 sm:text-[1.26rem]"
+          className="font-display text-[1.15rem] italic tracking-[0.04em] text-[#ffd8cb]/78 sm:text-[1.26rem]"
         >
-          {letterContent.welcome.instruction}
+          Tap the red seal to open
         </motion.p>
-
-        <motion.button
-          type="button"
-          onClick={handleOpenRequest}
-          disabled={isOpening}
-          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.95, delay: 1.0, ease: [0.22, 1, 0.36, 1] }}
-          className="gold-pill-btn"
-        >
-          <span>{letterContent.welcome.buttonLabel}</span>
-        </motion.button>
       </motion.div>
     </motion.section>
   )

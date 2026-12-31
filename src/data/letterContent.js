@@ -18,13 +18,13 @@ export const letterContent = {
   },
 
   story: [
-    'Some people enter our lives and quietly become a beautiful part of our story...',
-    'Time changes things. People change. Circumstances change...',
-    'But some memories remain beautiful, no matter how much time passes.',
+    "Wait… you probably didn't expect this today.",
+    "A few words I've been wanting to share with you…",
+    'Okay, take a breath. Ready to read it?',
   ],
 
-  storyHint: 'Tap anywhere to continue',
-  storyContinueLabel: 'Read the Letter',
+  storyHint: 'Tap to peek next',
+  storyContinueLabel: 'Yes, let me read',
 
   // Malayalam personal letter — replace with your own exact words anytime.
   letter: {

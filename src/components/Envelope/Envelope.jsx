@@ -257,15 +257,9 @@ export function Envelope({ initial = 'N', isOpening, onOpenRequest, onOpenComple
     }
   }, [isOpening, onOpenComplete, prefersReduced, sparkVectors])
 
-  const handleClick = () => {
+  const handleSealClick = (event) => {
+    event.stopPropagation()
     if (!isOpening) onOpenRequest()
-  }
-
-  const handleKeyDown = (event) => {
-    if ((event.key === 'Enter' || event.key === ' ') && !isOpening) {
-      event.preventDefault()
-      onOpenRequest()
-    }
   }
 
   return (
@@ -295,26 +289,21 @@ export function Envelope({ initial = 'N', isOpening, onOpenRequest, onOpenComple
           strokeWidth="0.4"
           strokeOpacity="0.55"
         />
-        <circle cx="200" cy="24" r="2.2" fill="#f6e3b4" fillOpacity="0.8" />
-        <circle cx="200" cy="376" r="1.8" fill="#d4b475" fillOpacity="0.65" />
-        <circle cx="24" cy="200" r="1.6" fill="#d4b475" fillOpacity="0.55" />
-        <circle cx="376" cy="200" r="2.1" fill="#f6e3b4" fillOpacity="0.75" />
+        <circle cx="200" cy="24" r="2.2" fill="#ffd6c4" fillOpacity="0.8" />
+        <circle cx="200" cy="376" r="1.8" fill="#ff9270" fillOpacity="0.65" />
+        <circle cx="24" cy="200" r="1.6" fill="#ff9270" fillOpacity="0.55" />
+        <circle cx="376" cy="200" r="2.1" fill="#ffd6c4" fillOpacity="0.75" />
         <defs>
           <linearGradient id="haloGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#f6e3b4" stopOpacity="0.65" />
-            <stop offset="50%" stopColor="#d4b475" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="#f6e3b4" stopOpacity="0.55" />
+            <stop offset="0%" stopColor="#ffd6c4" stopOpacity="0.65" />
+            <stop offset="50%" stopColor="#ff7c66" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#ffd6c4" stopOpacity="0.55" />
           </linearGradient>
         </defs>
       </svg>
 
       <div
         ref={rigRef}
-        role="button"
-        tabIndex={0}
-        aria-label="Open your sealed letter"
-        onClick={handleClick}
-        onKeyDown={handleKeyDown}
         className={`envelope-rig ${!isOpening ? 'envelope-idle-float' : ''}`}
       >
         <div ref={auraRef} className="envelope-aura candle-breath" aria-hidden="true" />
@@ -369,10 +358,17 @@ export function Envelope({ initial = 'N', isOpening, onOpenRequest, onOpenComple
         {/* Living sheen across sealed envelope */}
         {!isOpening && <div className="envelope-sheen" aria-hidden="true" />}
 
-        {/* Embossed champagne-gold wax seal */}
-        <div ref={sealRef} className="wax-seal" aria-hidden="true">
+        {/* Embossed crimson wax seal — click to open the letter */}
+        <button
+          ref={sealRef}
+          type="button"
+          onClick={handleSealClick}
+          disabled={isOpening}
+          aria-label="Tap the seal to open your letter"
+          className="wax-seal"
+        >
           <span className="wax-seal-initial">{initial}</span>
-        </div>
+        </button>
 
         {/* Radial golden sparks emitted when wax seal opens */}
         {sparkVectors.map((_, i) => (

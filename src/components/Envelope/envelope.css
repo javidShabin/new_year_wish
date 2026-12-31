@@ -13,7 +13,6 @@
   width: min(86vw, 400px);
   aspect-ratio: 1.48 / 1;
   transform-style: preserve-3d;
-  cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -280,20 +279,22 @@
   pointer-events: none;
 }
 
-/* Authentic deep crimson wax seal with living ember pulse */
+/* Authentic deep crimson wax seal — sole clickable trigger to open */
 .wax-seal {
   position: absolute;
   left: 50%;
   top: 54%;
-  width: clamp(56px, 14.5vw, 68px);
-  height: clamp(56px, 14.5vw, 68px);
-  margin-left: calc(clamp(56px, 14.5vw, 68px) / -2);
-  margin-top: calc(clamp(56px, 14.5vw, 68px) / -2);
+  width: clamp(58px, 15vw, 72px);
+  height: clamp(58px, 15vw, 72px);
+  margin-left: calc(clamp(58px, 15vw, 72px) / -2);
+  margin-top: calc(clamp(58px, 15vw, 72px) / -2);
+  border: none;
   border-radius: 50%;
   z-index: 8;
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
   background:
     radial-gradient(circle at 30% 26%, #ff7b66 0%, #c93022 36%, #8f1b13 72%, #590d08 100%);
   box-shadow:
@@ -301,8 +302,22 @@
     0 0 22px rgba(255, 77, 61, 0.35),
     inset 0 2px 5px rgba(255, 212, 200, 0.45),
     inset 0 -3px 7px rgba(56, 8, 4, 0.65);
-  pointer-events: none;
-  animation: sealPulse 4s ease-in-out infinite;
+  pointer-events: auto;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: sealPulse 3.4s ease-in-out infinite;
+}
+
+.wax-seal:hover {
+  transform: scale(1.09);
+}
+
+.wax-seal:active {
+  transform: scale(0.95);
+}
+
+.wax-seal:focus-visible {
+  outline: 2px solid rgba(255, 214, 198, 0.85);
+  outline-offset: 4px;
 }
 
 @keyframes sealPulse {
