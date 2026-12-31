@@ -1,0 +1,379 @@
+/* Realistic 3D CSS-perspective envelope — Midnight Elegance Luxury Edition */
+
+.envelope-scene {
+  perspective: 1500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.envelope-rig {
+  position: relative;
+  width: min(86vw, 400px);
+  aspect-ratio: 1.48 / 1;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Rotating celestial gold halo behind the envelope */
+.envelope-halo-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(124vw, 540px);
+  height: min(124vw, 540px);
+  margin-left: calc(min(124vw, 540px) / -2);
+  margin-top: calc(min(124vw, 540px) / -2);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+}
+
+/* Warm coral-ember glow behind & inside the envelope */
+.envelope-aura {
+  position: absolute;
+  inset: -34%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 146, 112, 0.28) 0%,
+    rgba(255, 77, 61, 0.14) 36%,
+    rgba(160, 42, 32, 0.04) 58%,
+    transparent 74%
+  );
+  pointer-events: none;
+  filter: blur(10px);
+}
+
+/* Light rays spilling upward as flap opens */
+.envelope-light-spill {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 42%;
+  height: 150%;
+  background: radial-gradient(
+    ellipse 55% 70% at 50% 100%,
+    rgba(255, 214, 198, 0.58) 0%,
+    rgba(255, 96, 74, 0.24) 38%,
+    transparent 74%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: bottom center;
+  z-index: 2;
+  filter: blur(12px);
+}
+
+.envelope-shadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -16%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+/* Back wall of envelope */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background: linear-gradient(160deg, #ece3d2 0%, #d8cbb1 100%);
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.62),
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 38px rgba(212, 180, 117, 0.12),
+    inset 0 0 0 1px rgba(158, 129, 73, 0.28);
+  z-index: 1;
+}
+
+/* Inner midnight-and-gold decorative liner */
+.envelope-liner {
+  position: absolute;
+  inset: 2px;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(243, 223, 173, 0.24) 0%, transparent 65%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(212, 180, 117, 0.04) 0px,
+      rgba(212, 180, 117, 0.04) 1px,
+      transparent 1px,
+      transparent 9px
+    ),
+    linear-gradient(180deg, #0d162c 0%, #192646 100%);
+  z-index: 2;
+}
+
+/* Letter sheet nested inside the pocket */
+.envelope-letter {
+  position: absolute;
+  left: 5.5%;
+  right: 5.5%;
+  top: 7%;
+  bottom: 8%;
+  border-radius: 3px;
+  background-color: #faf6ec;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 254, 249, 0.98) 0%, transparent 62%),
+    linear-gradient(180deg, #fcf8ef 0%, #eee4cf 100%);
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 1px rgba(158, 129, 73, 0.24);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 1.4rem;
+  transform: translateY(0%);
+}
+
+.envelope-letter-border {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(212, 180, 117, 0.44);
+  pointer-events: none;
+}
+
+/* Left / Right / Bottom folded pocket flaps */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 5px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.envelope-flap-left {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+  background: linear-gradient(115deg, #f5eee0 0%, #e1d5bc 100%);
+}
+
+.envelope-flap-right {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  background: linear-gradient(245deg, #f1e8d6 0%, #dfd1b6 100%);
+}
+
+.envelope-flap-bottom {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+  background: linear-gradient(180deg, #f9f3e7 0%, #eadec6 62%, #d9c8aa 100%);
+  filter: drop-shadow(0 -2px 6px rgba(45, 36, 22, 0.16));
+}
+
+/* Living diagonal light sheen gliding across the sealed envelope */
+.envelope-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.envelope-sheen::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  width: 36%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 250, 232, 0.34) 50%,
+    transparent 100%
+  );
+  transform: translateX(-220%) rotate(22deg);
+  animation: envelopeSheen 6.5s ease-in-out infinite;
+}
+
+@keyframes envelopeSheen {
+  0%,
+  52% {
+    transform: translateX(-220%) rotate(22deg);
+  }
+  84%,
+  100% {
+    transform: translateX(460%) rotate(22deg);
+  }
+}
+
+.envelope-pocket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgba(184, 146, 77, 0.34);
+}
+
+/* Top triangular flap with real 3D backface */
+.envelope-top-flap-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.envelope-top-flap-front,
+.envelope-top-flap-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  clip-path: polygon(0 0, 100% 0, 50% 98%);
+}
+
+.envelope-top-flap-front {
+  background: linear-gradient(180deg, #faf5ea 0%, #ede3cf 60%, #dfd1b5 100%);
+  filter: drop-shadow(0 6px 12px rgba(18, 14, 8, 0.3));
+}
+
+.envelope-top-flap-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 98%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    transparent 45%,
+    rgba(158, 129, 73, 0.14) 100%
+  );
+}
+
+.envelope-top-flap-back {
+  transform: rotateX(180deg);
+  background:
+    radial-gradient(circle at 50% 20%, rgba(243, 223, 173, 0.3) 0%, transparent 65%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(212, 180, 117, 0.05) 0px,
+      rgba(212, 180, 117, 0.05) 1px,
+      transparent 1px,
+      transparent 9px
+    ),
+    linear-gradient(180deg, #19284a 0%, #0d1529 100%);
+}
+
+.envelope-flap-trim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Authentic deep crimson wax seal with living ember pulse */
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: clamp(56px, 14.5vw, 68px);
+  height: clamp(56px, 14.5vw, 68px);
+  margin-left: calc(clamp(56px, 14.5vw, 68px) / -2);
+  margin-top: calc(clamp(56px, 14.5vw, 68px) / -2);
+  border-radius: 50%;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 30% 26%, #ff7b66 0%, #c93022 36%, #8f1b13 72%, #590d08 100%);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.52),
+    0 0 22px rgba(255, 77, 61, 0.35),
+    inset 0 2px 5px rgba(255, 212, 200, 0.45),
+    inset 0 -3px 7px rgba(56, 8, 4, 0.65);
+  pointer-events: none;
+  animation: sealPulse 4s ease-in-out infinite;
+}
+
+@keyframes sealPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 22px rgba(0, 0, 0, 0.52),
+      0 0 18px rgba(255, 77, 61, 0.28),
+      inset 0 2px 5px rgba(255, 212, 200, 0.45),
+      inset 0 -3px 7px rgba(56, 8, 4, 0.65);
+  }
+  50% {
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.56),
+      0 0 36px rgba(255, 118, 92, 0.58),
+      inset 0 2px 5px rgba(255, 224, 212, 0.58),
+      inset 0 -3px 7px rgba(56, 8, 4, 0.6);
+  }
+}
+
+.wax-seal::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 210, 194, 0.32);
+  box-shadow: inset 0 1px 2px rgba(52, 6, 4, 0.45);
+}
+
+.wax-seal-initial {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  font-weight: 500;
+  color: #ffe8de;
+  text-shadow: 0 1px 2px rgba(52, 6, 4, 0.7);
+  line-height: 1;
+}
+
+/* Seal-break golden burst particles */
+.seal-spark {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e3 0%, #d4b475 70%, transparent 100%);
+  box-shadow: 0 0 8px rgba(246, 227, 180, 0.85);
+  pointer-events: none;
+  z-index: 9;
+  opacity: 0;
+}
+
+.envelope-idle-float {
+  animation: envelopeFloat 5.2s ease-in-out infinite;
+}
+
+@keyframes envelopeFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-idle-float,
+  .envelope-sheen::after,
+  .wax-seal {
+    animation: none;
+  }
+}
