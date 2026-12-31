@@ -81,39 +81,52 @@ export function useAudio(src) {
 
     notes.forEach((freq, idx) => {
       const osc = ctx.createOscillator()
-      const sub = ctx.createOscillator()
+      const overtone = ctx.createOscillator()
       const filter = ctx.createBiquadFilter()
       const noteGain = ctx.createGain()
 
-      // Soft felt-piano-like timbre
-      osc.type = 'sine'
+      // Warm, clearly audible felt-piano timbre with gentle overtone
+      osc.type = 'triangle'
       osc.frequency.setValueAtTime(freq, now)
-      sub.type = 'triangle'
-      sub.frequency.setValueAtTime(freq * 2, now)
+      overtone.type = 'sine'
+      overtone.frequency.setValueAtTime(freq * 2, now)
 
-      const subGain = ctx.createGain()
-      subGain.gain.setValueAtTime(0.08, now)
+      const overtoneGain = ctx.createGain()
+      overtoneGain.gain.setValueAtTime(0.28, now)
 
       filter.type = 'lowpass'
-      filter.frequency.setValueAtTime(920, now)
-      filter.frequency.exponentialRampToValueAtTime(340, now + 4.8)
+      filter.frequency.setValueAtTime(1900, now)
+      filter.frequency.exponentialRampToValueAtTime(680, now + 4.4)
 
-      const start = now + idx * 0.18
+      const start = now + idx * 0.22
       noteGain.gain.setValueAtTime(0.0001, start)
-      noteGain.gain.linearRampToValueAtTime(0.11, start + 0.65)
-      noteGain.gain.exponentialRampToValueAtTime(0.0008, start + 5.2)
+      noteGain.gain.linearRampToValueAtTime(0.24, start + 0.18)
+      noteGain.gain.exponentialRampToValueAtTime(0.001, start + 4.8)
 
       osc.connect(filter)
-      sub.connect(subGain)
-      subGain.connect(filter)
+      overtone.connect(overtoneGain)
+      overtoneGain.connect(filter)
       filter.connect(noteGain)
       noteGain.connect(master)
 
       osc.start(start)
-      sub.start(start)
-      osc.stop(start + 5.4)
-      sub.stop(start + 5.4)
+      overtone.start(start)
+      osc.stop(start + 5.0)
+      overtone.stop(start + 5.0)
     })
+
+    // Delicate high sparkle note for an emotional music-box feel
+    const sparkle = ctx.createOscillator()
+    const sparkleGain = ctx.createGain()
+    sparkle.type = 'sine'
+    sparkle.frequency.setValueAtTime(notes[notes.length - 1] * 2, now + 1.1)
+    sparkleGain.gain.setValueAtTime(0.0001, now + 1.1)
+    sparkleGain.gain.linearRampToValueAtTime(0.09, now + 1.18)
+    sparkleGain.gain.exponentialRampToValueAtTime(0.0008, now + 3.8)
+    sparkle.connect(sparkleGain)
+    sparkleGain.connect(master)
+    sparkle.start(now + 1.1)
+    sparkle.stop(now + 4.0)
   }, [])
 
   const startSynth = useCallback(async () => {
@@ -137,11 +150,11 @@ export function useAudio(src) {
 
     master.gain.cancelScheduledValues(ctx.currentTime)
     master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), ctx.currentTime)
-    master.gain.linearRampToValueAtTime(0.45, ctx.currentTime + 1.4)
+    master.gain.linearRampToValueAtTime(0.78, ctx.currentTime + 0.8)
 
     if (!timerRef.current) {
       playSoftChord()
-      timerRef.current = window.setInterval(playSoftChord, 4600)
+      timerRef.current = window.setInterval(playSoftChord, 4200)
     }
     setIsPlaying(true)
   }, [playSoftChord])

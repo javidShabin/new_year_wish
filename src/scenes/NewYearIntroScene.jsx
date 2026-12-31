@@ -23,9 +23,9 @@ export function NewYearIntroScene({ onContinue }) {
       // Trigger a subtle celebratory burst right as 2027 arrives
       const w = window.innerWidth
       const h = window.innerHeight
-      window.setTimeout(() => fireworksRef.current?.launchAt(w * 0.28, h * 0.26), 120)
-      window.setTimeout(() => fireworksRef.current?.launchAt(w * 0.72, h * 0.24), 340)
-    }, 1900)
+      window.setTimeout(() => fireworksRef.current?.launchAt(w * 0.28, h * 0.26), 80)
+      window.setTimeout(() => fireworksRef.current?.launchAt(w * 0.72, h * 0.24), 240)
+    }, 1150)
 
     return () => window.clearTimeout(timer)
   }, [prefersReduced])
@@ -131,8 +131,8 @@ export function NewYearIntroScene({ onContinue }) {
                     }
               }
               transition={{
-                duration: switched ? 0.95 : 0.95,
-                delay: switched ? 0 : 0.78,
+                duration: switched ? 0.42 : 0.65,
+                delay: switched ? 0 : 0.52,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="gold-shimmer-text absolute inline-block"
@@ -164,8 +164,8 @@ export function NewYearIntroScene({ onContinue }) {
                     }
               }
               transition={{
-                duration: 1.05,
-                delay: switched ? 0.14 : 0,
+                duration: 0.46,
+                delay: switched ? 0.04 : 0,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="gold-shimmer-text absolute inline-block"
@@ -190,7 +190,7 @@ export function NewYearIntroScene({ onContinue }) {
         <motion.div
           initial={{ scaleX: 0, opacity: 0 }}
           animate={switched ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
-          transition={{ duration: 1.0, delay: switched ? 0.42 : 0, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.65, delay: switched ? 0.2 : 0, ease: [0.22, 1, 0.36, 1] }}
           aria-hidden="true"
           className="my-7 flex origin-center items-center gap-3 sm:my-8"
         >
@@ -207,7 +207,7 @@ export function NewYearIntroScene({ onContinue }) {
               ? { opacity: 1, y: 0, filter: 'blur(0px)' }
               : { opacity: 0, y: 14, filter: 'blur(4px)' }
           }
-          transition={{ duration: 1.05, delay: switched ? 0.62 : 0, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, delay: switched ? 0.32 : 0, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-[clamp(1.45rem,4.2vw,2.1rem)] font-light italic tracking-[0.06em] text-[#ffe9df] [text-shadow:0_2px_18px_rgba(0,0,0,0.75)]"
         >
           {letterContent.celebration.introSubtitle}
@@ -217,7 +217,7 @@ export function NewYearIntroScene({ onContinue }) {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={switched ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-          transition={{ duration: 0.95, delay: switched ? 1.05 : 0, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.65, delay: switched ? 0.55 : 0, ease: [0.22, 1, 0.36, 1] }}
           className="mt-10 flex flex-col items-center gap-4"
         >
           <button

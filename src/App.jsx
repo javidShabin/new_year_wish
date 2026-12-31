@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig } from 'motion/react'
 import { MusicControl } from './components/MusicControl/MusicControl'
 import ParticleRays from './components/ParticleRays/ParticleRays'
@@ -23,12 +23,30 @@ export function App() {
   const [scene, setScene] = useState('intro')
   const audio = useAudio(letterContent.audio.src)
   const isCompact = useIsCompactViewport()
+  const startedOnceRef = useRef(false)
 
   // Start optional audio only upon the recipient's explicit click/tap
   const handleOpenStart = useCallback(() => {
+    startedOnceRef.current = true
     if (audio.isAvailable && !audio.isPlaying) {
       audio.start()
     }
+  }, [audio])
+
+  // Unlock music gently on the very first tap/click anywhere on the page
+  useEffect(() => {
+    const unlock = (event) => {
+      if (startedOnceRef.current) return
+      // Let the speaker toggle handle itself directly
+      if (event.target.closest?.('button[aria-label*="music"]')) {
+        startedOnceRef.current = true
+        return
+      }
+      startedOnceRef.current = true
+      audio.start()
+    }
+    window.addEventListener('pointerdown', unlock, { once: true, passive: true })
+    return () => window.removeEventListener('pointerdown', unlock)
   }, [audio])
 
   const handleReplay = useCallback(() => {
