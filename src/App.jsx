@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig } from 'motion/react'
-import { MusicControl } from './components/MusicControl/MusicControl'
 import ParticleRays from './components/ParticleRays/ParticleRays'
 import { letterContent } from './data/letterContent'
 import { useAudio } from './hooks/useAudio'
@@ -23,31 +22,39 @@ export function App() {
   const [scene, setScene] = useState('intro')
   const audio = useAudio(letterContent.audio.src)
   const isCompact = useIsCompactViewport()
-  const startedOnceRef = useRef(false)
+  const startedRef = useRef(false)
 
-  // Start optional audio only upon the recipient's explicit click/tap
-  const handleOpenStart = useCallback(() => {
-    startedOnceRef.current = true
-    if (audio.isAvailable && !audio.isPlaying) {
-      audio.start()
-    }
+  const handleOpenStart = useCallback(async () => {
+    if (startedRef.current) return
+    const ok = await audio.start()
+    if (ok) startedRef.current = true
   }, [audio])
 
-  // Unlock music gently on the very first tap/click anywhere on the page
+  // Attempt to start music immediately on load; if browser blocks autoplay,
+  // smoothly start on the very first touch, click, or keypress anywhere.
   useEffect(() => {
-    const unlock = (event) => {
-      if (startedOnceRef.current) return
-      // Let the speaker toggle handle itself directly
-      if (event.target.closest?.('button[aria-label*="music"]')) {
-        startedOnceRef.current = true
-        return
+    handleOpenStart()
+
+    const unlock = async () => {
+      if (startedRef.current) return
+      const ok = await audio.start()
+      if (ok) {
+        startedRef.current = true
+        window.removeEventListener('pointerdown', unlock)
+        window.removeEventListener('touchstart', unlock)
+        window.removeEventListener('keydown', unlock)
       }
-      startedOnceRef.current = true
-      audio.start()
     }
-    window.addEventListener('pointerdown', unlock, { once: true, passive: true })
-    return () => window.removeEventListener('pointerdown', unlock)
-  }, [audio])
+
+    window.addEventListener('pointerdown', unlock, { passive: true })
+    window.addEventListener('touchstart', unlock, { passive: true })
+    window.addEventListener('keydown', unlock, { passive: true })
+    return () => {
+      window.removeEventListener('pointerdown', unlock)
+      window.removeEventListener('touchstart', unlock)
+      window.removeEventListener('keydown', unlock)
+    }
+  }, [audio, handleOpenStart])
 
   const handleReplay = useCallback(() => {
     setScene('intro')
@@ -81,13 +88,6 @@ export function App() {
             introDuration={1.6}
           />
         </div>
-
-        {/* Discreet audio toggle (renders only when an audio asset is configured) */}
-        <MusicControl
-          isAvailable={audio.isAvailable}
-          isPlaying={audio.isPlaying}
-          onToggle={audio.toggle}
-        />
 
         {/* Scene flow: 2026->2027 Intro -> 3D Envelope -> Story -> Malayalam Letter -> Finale */}
         <AnimatePresence mode="wait">
