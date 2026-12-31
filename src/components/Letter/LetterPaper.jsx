@@ -1,22 +1,58 @@
-import { Fragment } from 'react'
 import { motion } from 'motion/react'
 import sketchTalking from '../../assets/sketches/sketch-1-talking.jpg'
 import sketchUmbrella from '../../assets/sketches/sketch-2-umbrella.jpg'
 import sketchPaperPlane from '../../assets/sketches/sketch-3-paperplane.jpg'
 import sketchLanterns from '../../assets/sketches/sketch-4-lanterns.jpg'
+import sketchTea from '../../assets/sketches/sketch-5-tea.jpg'
+import sketchSparklers from '../../assets/sketches/sketch-6-sparklers.jpg'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
-// Editorial pencil & sepia-crimson ink sketches placed thoughtfully between paragraphs
-const INLINE_SKETCHES = {
-  1: { src: sketchTalking, alt: 'Hand-drawn sketch of two friends sitting together talking under a crescent moon' },
-  2: { src: sketchUmbrella, alt: 'Hand-drawn sketch of two friends walking side by side under an umbrella' },
-  4: { src: sketchPaperPlane, alt: 'Hand-drawn sketch of two friends smiling with a paper plane drifting between them' },
-  6: { src: sketchLanterns, alt: 'Hand-drawn sketch of two friends looking up together at glowing sky lanterns' },
+// Six backgroundless pencil & ink sketches flowing softly behind the Malayalam text
+const BACKGROUND_SKETCHES = [
+  {
+    src: sketchTalking,
+    alt: 'Friends sitting together talking under a crescent moon',
+    className: 'top-[4%] right-[-10px] w-[210px] sm:right-2 sm:w-[270px]',
+  },
+  {
+    src: sketchTea,
+    alt: 'Friends sharing warm tea and conversation',
+    className: 'top-[20%] left-[-14px] w-[205px] sm:left-1 sm:w-[265px]',
+  },
+  {
+    src: sketchUmbrella,
+    alt: 'Friends walking side by side under an umbrella',
+    className: 'top-[37%] right-[-12px] w-[215px] sm:right-2 sm:w-[275px]',
+  },
+  {
+    src: sketchPaperPlane,
+    alt: 'Friends smiling with a paper plane drifting between them',
+    className: 'top-[54%] left-[-14px] w-[210px] sm:left-2 sm:w-[270px]',
+  },
+  {
+    src: sketchSparklers,
+    alt: 'Friends holding glowing New Year sparklers',
+    className: 'top-[71%] right-[-10px] w-[200px] sm:right-3 sm:w-[255px]',
+  },
+  {
+    src: sketchLanterns,
+    alt: 'Friends looking up together at floating sky lanterns',
+    className: 'bottom-[2%] left-[-8px] w-[215px] sm:left-3 sm:w-[270px]',
+  },
+]
+
+const maskStyle = {
+  filter: 'contrast(1.18) brightness(1.09)',
+  WebkitMaskImage:
+    'radial-gradient(ellipse 88% 86% at 50% 50%, #000 58%, transparent 100%)',
+  maskImage:
+    'radial-gradient(ellipse 88% 86% at 50% 50%, #000 58%, transparent 100%)',
 }
 
 /**
  * Museum-grade warm ivory cotton-paper stationery designed for heartfelt Malayalam reading.
- * Weaves four custom hand-drawn pencil & sepia-crimson friendship sketches seamlessly onto the paper.
+ * Features 6 custom hand-drawn friendship sketches seamlessly blended with zero background
+ * behind the text down the entire length of the letter.
  */
 export function LetterPaper({ dateLabel, initial = 'N', letter }) {
   const prefersReduced = useReducedMotion()
@@ -29,19 +65,6 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
       filter: 'blur(0px)',
       transition: {
         duration: 0.85,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  }
-
-  const sketchVariants = {
-    hidden: prefersReduced ? { opacity: 0.92 } : { opacity: 0, y: 20, scale: 0.96 },
-    visible: {
-      opacity: 0.92,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 1.05,
         ease: [0.22, 1, 0.36, 1],
       },
     },
@@ -75,23 +98,44 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
         animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
         transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
         style={{ transformOrigin: 'top center' }}
-        className="ivory-paper relative rounded-[5px] px-7 py-12 sm:px-13 sm:py-16 md:px-16 md:py-18"
+        className="ivory-paper relative overflow-hidden rounded-[5px] px-7 py-12 sm:px-13 sm:py-16 md:px-16 md:py-18"
       >
+        {/* Backgroundless hand-drawn friendship sketches flowing behind the text */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[5px]"
+        >
+          {BACKGROUND_SKETCHES.map((sketch, i) => (
+            <motion.img
+              key={i}
+              src={sketch.src}
+              alt=""
+              loading="lazy"
+              initial={prefersReduced ? { opacity: 0.27 } : { opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 0.27, scale: 1 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+              className={`absolute select-none object-contain mix-blend-multiply ${sketch.className}`}
+              style={maskStyle}
+            />
+          ))}
+        </div>
+
         {/* Fine double hairline stationery frame */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-3 rounded-[3px] border border-[#b99b7c]/32 sm:inset-4"
+          className="pointer-events-none absolute inset-3 z-1 rounded-[3px] border border-[#b99b7c]/32 sm:inset-4"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-[17px] rounded-[2px] border border-[#b99b7c]/15 sm:inset-[22px]"
+          className="pointer-events-none absolute inset-[17px] z-1 rounded-[2px] border border-[#b99b7c]/15 sm:inset-[22px]"
         />
 
         {/* Delicate corner hairline ticks */}
-        <span aria-hidden="true" className="pointer-events-none absolute top-3 left-3 h-2 w-2 border-t border-l border-[#9e473c]/48 sm:top-4 sm:left-4" />
-        <span aria-hidden="true" className="pointer-events-none absolute top-3 right-3 h-2 w-2 border-t border-r border-[#9e473c]/48 sm:top-4 sm:right-4" />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 h-2 w-2 border-b border-l border-[#9e473c]/48 sm:bottom-4 sm:left-4" />
-        <span aria-hidden="true" className="pointer-events-none absolute right-3 bottom-3 h-2 w-2 border-r border-b border-[#9e473c]/48 sm:right-4 sm:bottom-4" />
+        <span aria-hidden="true" className="pointer-events-none absolute top-3 left-3 z-1 h-2 w-2 border-t border-l border-[#9e473c]/48 sm:top-4 sm:left-4" />
+        <span aria-hidden="true" className="pointer-events-none absolute top-3 right-3 z-1 h-2 w-2 border-t border-r border-[#9e473c]/48 sm:top-4 sm:right-4" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 z-1 h-2 w-2 border-b border-l border-[#9e473c]/48 sm:bottom-4 sm:left-4" />
+        <span aria-hidden="true" className="pointer-events-none absolute right-3 bottom-3 z-1 h-2 w-2 border-r border-b border-[#9e473c]/48 sm:right-4 sm:bottom-4" />
 
         {/* Stationery crest: crimson wax monogram echoing the envelope */}
         <motion.div
@@ -135,14 +179,14 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
           </motion.div>
         </motion.div>
 
-        {/* Letter content with hand-drawn sketches woven gently between sections */}
+        {/* Malayalam letter text sitting crisply above the seamless ink sketches */}
         <div className="relative z-10">
           <motion.p
             variants={lineVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.35 }}
-            className="font-malayalam mb-3 text-[1.18rem] font-medium leading-[1.95] text-[#241c17] sm:text-[1.28rem]"
+            className="font-malayalam mb-3 text-[1.18rem] font-medium leading-[1.95] text-[#1f1712] sm:text-[1.28rem]"
           >
             {letter.salutation}
           </motion.p>
@@ -163,55 +207,33 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
             {letter.paragraphs.map((paragraph, idx) => {
               const isHighlight = typeof paragraph === 'object' && paragraph.highlight
               const text = typeof paragraph === 'object' ? paragraph.text : paragraph
-              const sketch = INLINE_SKETCHES[idx]
+
+              if (isHighlight) {
+                return (
+                  <motion.blockquote
+                    key={idx}
+                    variants={lineVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.25 }}
+                    className="font-malayalam my-8 border-l-2 border-[#9e473c]/75 pl-5 text-[1.03rem] font-medium leading-[2.12] text-[#1f1712] sm:my-9 sm:pl-6 sm:text-[1.1rem]"
+                  >
+                    {text}
+                  </motion.blockquote>
+                )
+              }
 
               return (
-                <Fragment key={idx}>
-                  {isHighlight ? (
-                    <motion.blockquote
-                      variants={lineVariants}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, amount: 0.25 }}
-                      className="font-malayalam my-8 border-l-2 border-[#9e473c]/70 pl-5 text-[1.03rem] font-medium leading-[2.1] text-[#241c17] sm:my-9 sm:pl-6 sm:text-[1.1rem]"
-                    >
-                      {text}
-                    </motion.blockquote>
-                  ) : (
-                    <motion.p
-                      variants={lineVariants}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, amount: 0.2 }}
-                      className="font-malayalam text-[1rem] font-normal leading-[2.14] tracking-[0.005em] text-[#352b24] sm:text-[1.07rem] sm:leading-[2.2]"
-                    >
-                      {text}
-                    </motion.p>
-                  )}
-
-                  {sketch && (
-                    <motion.figure
-                      variants={sketchVariants}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, amount: 0.22 }}
-                      className="my-6 flex justify-center sm:my-8"
-                    >
-                      <img
-                        src={sketch.src}
-                        alt={sketch.alt}
-                        loading="lazy"
-                        className="w-[min(86%,310px)] select-none rounded-sm object-contain mix-blend-multiply sm:w-[340px]"
-                        style={{
-                          WebkitMaskImage:
-                            'radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%)',
-                          maskImage:
-                            'radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%)',
-                        }}
-                      />
-                    </motion.figure>
-                  )}
-                </Fragment>
+                <motion.p
+                  key={idx}
+                  variants={lineVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  className="font-malayalam text-[1rem] font-normal leading-[2.16] tracking-[0.005em] text-[#2c231c] sm:text-[1.07rem] sm:leading-[2.22]"
+                >
+                  {text}
+                </motion.p>
               )
             })}
           </div>
@@ -238,10 +260,10 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
             viewport={{ once: true, amount: 0.35 }}
             className="flex flex-col items-end text-right"
           >
-            <p className="font-malayalam text-[0.95rem] leading-[1.9] text-[#6a574b]">
+            <p className="font-malayalam text-[0.95rem] leading-[1.9] text-[#5e4c41]">
               {letter.closing}
             </p>
-            <p className="font-malayalam mt-1.5 text-[1.1rem] font-medium text-[#241c17] sm:text-[1.16rem]">
+            <p className="font-malayalam mt-1.5 text-[1.1rem] font-medium text-[#1f1712] sm:text-[1.16rem]">
               {letter.signature}
             </p>
           </motion.div>
