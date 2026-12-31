@@ -128,21 +128,47 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
         >
           <motion.p
             variants={lineVariants}
-            className="font-malayalam mb-7 text-[1.18rem] font-medium leading-[1.95] text-[#241c17] sm:mb-8 sm:text-[1.28rem]"
+            className="font-malayalam mb-3 text-[1.18rem] font-medium leading-[1.95] text-[#241c17] sm:text-[1.28rem]"
           >
             {letter.salutation}
           </motion.p>
 
+          {letter.heading && (
+            <motion.p
+              variants={lineVariants}
+              className="font-display mb-7 text-[1.22rem] font-medium italic tracking-[0.03em] text-[#8f241a] sm:mb-8 sm:text-[1.34rem]"
+            >
+              {letter.heading}
+            </motion.p>
+          )}
+
           <div className="space-y-6 sm:space-y-7">
-            {letter.paragraphs.map((paragraph, idx) => (
-              <motion.p
-                key={idx}
-                variants={lineVariants}
-                className="font-malayalam text-[1rem] font-normal leading-[2.14] tracking-[0.005em] text-[#352b24] sm:text-[1.07rem] sm:leading-[2.2]"
-              >
-                {paragraph}
-              </motion.p>
-            ))}
+            {letter.paragraphs.map((paragraph, idx) => {
+              const isHighlight = typeof paragraph === 'object' && paragraph.highlight
+              const text = typeof paragraph === 'object' ? paragraph.text : paragraph
+
+              if (isHighlight) {
+                return (
+                  <motion.blockquote
+                    key={idx}
+                    variants={lineVariants}
+                    className="font-malayalam my-8 border-l-2 border-[#9e473c]/70 pl-5 text-[1.03rem] font-medium leading-[2.1] text-[#241c17] sm:my-9 sm:pl-6 sm:text-[1.1rem]"
+                  >
+                    {text}
+                  </motion.blockquote>
+                )
+              }
+
+              return (
+                <motion.p
+                  key={idx}
+                  variants={lineVariants}
+                  className="font-malayalam text-[1rem] font-normal leading-[2.14] tracking-[0.005em] text-[#352b24] sm:text-[1.07rem] sm:leading-[2.2]"
+                >
+                  {text}
+                </motion.p>
+              )
+            })}
           </div>
 
           {/* Quiet closing divider */}
