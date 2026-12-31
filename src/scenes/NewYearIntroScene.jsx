@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { FireworksCanvas } from '../components/Fireworks/FireworksCanvas'
 import { letterContent } from '../data/letterContent'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useWishChime } from '../hooks/useWishChime'
 
 /**
  * Opening Scene: Happy New Year 2026 -> 2027 transition right over ParticleRays.
@@ -13,13 +14,29 @@ export function NewYearIntroScene({ onContinue }) {
   const [elapsed, setElapsed] = useState(false)
   const fireworksRef = useRef(null)
   const prefersReduced = useReducedMotion()
+  const { playOpeningChime, playFlipChime } = useWishChime()
   const switched = prefersReduced || elapsed
+
+  // Play magical star-sparkle chime on open (and on first tap if browser restricts autoplay)
+  useEffect(() => {
+    playOpeningChime()
+    const unlock = () => {
+      playOpeningChime()
+    }
+    window.addEventListener('pointerdown', unlock, { once: true, passive: true })
+    window.addEventListener('touchstart', unlock, { once: true, passive: true })
+    return () => {
+      window.removeEventListener('pointerdown', unlock)
+      window.removeEventListener('touchstart', unlock)
+    }
+  }, [playOpeningChime])
 
   useEffect(() => {
     if (prefersReduced) return undefined
 
     const timer = window.setTimeout(() => {
       setElapsed(true)
+      playFlipChime()
       // Trigger a subtle celebratory burst right as 2027 arrives
       const w = window.innerWidth
       const h = window.innerHeight
@@ -28,7 +45,7 @@ export function NewYearIntroScene({ onContinue }) {
     }, 1150)
 
     return () => window.clearTimeout(timer)
-  }, [prefersReduced])
+  }, [playFlipChime, prefersReduced])
 
   const handleSkyTap = (event) => {
     if (event.target.closest('button')) return

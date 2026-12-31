@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { AnimatePresence, MotionConfig } from 'motion/react'
 import ParticleRays from './components/ParticleRays/ParticleRays'
+import { YouTubeAudio } from './components/YouTubeAudio/YouTubeAudio'
 import { letterContent } from './data/letterContent'
-import { useAudio } from './hooks/useAudio'
 import { useIsCompactViewport } from './hooks/useReducedMotion'
 import { CelebrationScene } from './scenes/CelebrationScene'
 import { LetterScene } from './scenes/LetterScene'
@@ -20,41 +20,7 @@ const RAY_PRESETS = {
 
 export function App() {
   const [scene, setScene] = useState('intro')
-  const audio = useAudio(letterContent.audio.src)
   const isCompact = useIsCompactViewport()
-  const startedRef = useRef(false)
-
-  const handleOpenStart = useCallback(async () => {
-    if (startedRef.current) return
-    const ok = await audio.start()
-    if (ok) startedRef.current = true
-  }, [audio])
-
-  // Attempt to start music immediately on load; if browser blocks autoplay,
-  // smoothly start on the very first touch, click, or keypress anywhere.
-  useEffect(() => {
-    handleOpenStart()
-
-    const unlock = async () => {
-      if (startedRef.current) return
-      const ok = await audio.start()
-      if (ok) {
-        startedRef.current = true
-        window.removeEventListener('pointerdown', unlock)
-        window.removeEventListener('touchstart', unlock)
-        window.removeEventListener('keydown', unlock)
-      }
-    }
-
-    window.addEventListener('pointerdown', unlock, { passive: true })
-    window.addEventListener('touchstart', unlock, { passive: true })
-    window.addEventListener('keydown', unlock, { passive: true })
-    return () => {
-      window.removeEventListener('pointerdown', unlock)
-      window.removeEventListener('touchstart', unlock)
-      window.removeEventListener('keydown', unlock)
-    }
-  }, [audio, handleOpenStart])
 
   const handleReplay = useCallback(() => {
     setScene('intro')
@@ -66,6 +32,9 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <main className="midnight-backdrop relative min-h-svh w-full overflow-x-clip">
+        {/* Background audio from official YouTube Short (loops continuously, default ON) */}
+        <YouTubeAudio videoId={letterContent.audio.youtubeVideoId} />
+
         {/* Exact React Bits ParticleRays background */}
         <div aria-hidden="true" className="fixed inset-0 z-0 h-full w-full">
           <ParticleRays
@@ -94,17 +63,13 @@ export function App() {
           {scene === 'intro' && (
             <NewYearIntroScene
               key="intro"
-              onContinue={() => {
-                handleOpenStart()
-                setScene('welcome')
-              }}
+              onContinue={() => setScene('welcome')}
             />
           )}
 
           {scene === 'welcome' && (
             <WelcomeScene
               key="welcome"
-              onOpenStart={handleOpenStart}
               onComplete={() => setScene('story')}
             />
           )}

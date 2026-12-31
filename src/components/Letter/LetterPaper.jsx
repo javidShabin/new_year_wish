@@ -1,23 +1,25 @@
+import { Fragment } from 'react'
 import { motion } from 'motion/react'
+import sketchTalking from '../../assets/sketches/sketch-1-talking.jpg'
+import sketchUmbrella from '../../assets/sketches/sketch-2-umbrella.jpg'
+import sketchPaperPlane from '../../assets/sketches/sketch-3-paperplane.jpg'
+import sketchLanterns from '../../assets/sketches/sketch-4-lanterns.jpg'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+
+// Editorial pencil & sepia-crimson ink sketches placed thoughtfully between paragraphs
+const INLINE_SKETCHES = {
+  1: { src: sketchTalking, alt: 'Hand-drawn sketch of two friends sitting together talking under a crescent moon' },
+  2: { src: sketchUmbrella, alt: 'Hand-drawn sketch of two friends walking side by side under an umbrella' },
+  4: { src: sketchPaperPlane, alt: 'Hand-drawn sketch of two friends smiling with a paper plane drifting between them' },
+  6: { src: sketchLanterns, alt: 'Hand-drawn sketch of two friends looking up together at glowing sky lanterns' },
+}
 
 /**
  * Museum-grade warm ivory cotton-paper stationery designed for heartfelt Malayalam reading.
- * Features a 3D unfolding arrival, animated fanned backing sheets, crimson wax crest,
- * double hairline stationery borders, and smooth sequential ink reveals.
+ * Weaves four custom hand-drawn pencil & sepia-crimson friendship sketches seamlessly onto the paper.
  */
 export function LetterPaper({ dateLabel, initial = 'N', letter }) {
   const prefersReduced = useReducedMotion()
-
-  const paragraphContainer = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: prefersReduced ? 0 : 0.16,
-        delayChildren: prefersReduced ? 0 : 0.45,
-      },
-    },
-  }
 
   const lineVariants = {
     hidden: prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18, filter: 'blur(3px)' },
@@ -27,6 +29,19 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
       filter: 'blur(0px)',
       transition: {
         duration: 0.85,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+  }
+
+  const sketchVariants = {
+    hidden: prefersReduced ? { opacity: 0.92 } : { opacity: 0, y: 20, scale: 0.96 },
+    visible: {
+      opacity: 0.92,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 1.05,
         ease: [0.22, 1, 0.36, 1],
       },
     },
@@ -83,7 +98,7 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
           initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.72, y: -8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-8 flex flex-col items-center gap-3 sm:mb-10"
+          className="relative z-10 mb-8 flex flex-col items-center gap-3 sm:mb-10"
         >
           <motion.div
             animate={
@@ -120,14 +135,13 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
           </motion.div>
         </motion.div>
 
-        {/* Sequentially revealed salutation + Malayalam body paragraphs */}
-        <motion.div
-          variants={paragraphContainer}
-          initial="hidden"
-          animate="visible"
-        >
+        {/* Letter content with hand-drawn sketches woven gently between sections */}
+        <div className="relative z-10">
           <motion.p
             variants={lineVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.35 }}
             className="font-malayalam mb-3 text-[1.18rem] font-medium leading-[1.95] text-[#241c17] sm:text-[1.28rem]"
           >
             {letter.salutation}
@@ -136,7 +150,10 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
           {letter.heading && (
             <motion.p
               variants={lineVariants}
-              className="font-display mb-7 text-[1.22rem] font-medium italic tracking-[0.03em] text-[#8f241a] sm:mb-8 sm:text-[1.34rem]"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.35 }}
+              className="font-display mb-7 text-[1.24rem] font-medium italic tracking-[0.03em] text-[#8f241a] sm:mb-8 sm:text-[1.36rem]"
             >
               {letter.heading}
             </motion.p>
@@ -146,27 +163,55 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
             {letter.paragraphs.map((paragraph, idx) => {
               const isHighlight = typeof paragraph === 'object' && paragraph.highlight
               const text = typeof paragraph === 'object' ? paragraph.text : paragraph
-
-              if (isHighlight) {
-                return (
-                  <motion.blockquote
-                    key={idx}
-                    variants={lineVariants}
-                    className="font-malayalam my-8 border-l-2 border-[#9e473c]/70 pl-5 text-[1.03rem] font-medium leading-[2.1] text-[#241c17] sm:my-9 sm:pl-6 sm:text-[1.1rem]"
-                  >
-                    {text}
-                  </motion.blockquote>
-                )
-              }
+              const sketch = INLINE_SKETCHES[idx]
 
               return (
-                <motion.p
-                  key={idx}
-                  variants={lineVariants}
-                  className="font-malayalam text-[1rem] font-normal leading-[2.14] tracking-[0.005em] text-[#352b24] sm:text-[1.07rem] sm:leading-[2.2]"
-                >
-                  {text}
-                </motion.p>
+                <Fragment key={idx}>
+                  {isHighlight ? (
+                    <motion.blockquote
+                      variants={lineVariants}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, amount: 0.25 }}
+                      className="font-malayalam my-8 border-l-2 border-[#9e473c]/70 pl-5 text-[1.03rem] font-medium leading-[2.1] text-[#241c17] sm:my-9 sm:pl-6 sm:text-[1.1rem]"
+                    >
+                      {text}
+                    </motion.blockquote>
+                  ) : (
+                    <motion.p
+                      variants={lineVariants}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, amount: 0.2 }}
+                      className="font-malayalam text-[1rem] font-normal leading-[2.14] tracking-[0.005em] text-[#352b24] sm:text-[1.07rem] sm:leading-[2.2]"
+                    >
+                      {text}
+                    </motion.p>
+                  )}
+
+                  {sketch && (
+                    <motion.figure
+                      variants={sketchVariants}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, amount: 0.22 }}
+                      className="my-6 flex justify-center sm:my-8"
+                    >
+                      <img
+                        src={sketch.src}
+                        alt={sketch.alt}
+                        loading="lazy"
+                        className="w-[min(86%,310px)] select-none rounded-sm object-contain mix-blend-multiply sm:w-[340px]"
+                        style={{
+                          WebkitMaskImage:
+                            'radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%)',
+                          maskImage:
+                            'radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%)',
+                        }}
+                      />
+                    </motion.figure>
+                  )}
+                </Fragment>
               )
             })}
           </div>
@@ -174,6 +219,9 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
           {/* Quiet closing divider */}
           <motion.div
             variants={lineVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.35 }}
             aria-hidden="true"
             className="my-10 flex items-center gap-3.5 sm:my-12"
           >
@@ -185,6 +233,9 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
           {/* Closing & signature */}
           <motion.div
             variants={lineVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.35 }}
             className="flex flex-col items-end text-right"
           >
             <p className="font-malayalam text-[0.95rem] leading-[1.9] text-[#6a574b]">
@@ -194,12 +245,12 @@ export function LetterPaper({ dateLabel, initial = 'N', letter }) {
               {letter.signature}
             </p>
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* Subtle stationery colophon */}
         <div
           aria-hidden="true"
-          className="mt-8 flex items-center justify-between border-t border-[#c4ae95]/30 pt-4"
+          className="relative z-10 mt-8 flex items-center justify-between border-t border-[#c4ae95]/30 pt-4"
         >
           <span className="font-display text-[11px] italic tracking-[0.14em] text-[#8d7463]/75">
             A Letter You Didn&rsquo;t Expect

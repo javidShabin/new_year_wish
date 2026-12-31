@@ -59,8 +59,9 @@ export const letterContent = {
   },
 
   audio: {
-    // Drop an optional MP3 in src/assets/audio/ambient.mp3 and import it in useAudio.js
-    // Or provide a public path such as '/audio/ambient.mp3'
+    // Official YouTube Short audio (https://www.youtube.com/shorts/A5lVlsDG62s)
+    youtubeVideoId: 'A5lVlsDG62s',
+    // Or drop a local MP3 at public/audio/bgm.mp3 and set src: '/audio/bgm.mp3'
     src: null,
   },
 }
